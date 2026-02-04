@@ -1,0 +1,34 @@
+<div class="fin-list" *ngIf="items.length; else sinItems">
+  <div class="list-head">
+    <div>
+      <p class="eyebrow">Financiera</p>
+      <h4>NIT: {{ nit }}</h4>
+    </div>
+    <button class="primary" type="button" (click)="guardarTodos()" [disabled]="anyLoading">Guardar todo</button>
+  </div>
+
+  <div class="item-card" *ngFor="let item of items; index as i; trackBy: trackById">
+    <div class="item-meta">
+      <div class="meta-num">N° {{ item.numero }}</div>
+      <div class="meta-doc" *ngIf="item.documentoRevisar">Documento: {{ item.documentoRevisar }}</div>
+    </div>
+    <p class="desc">{{ item.descripcion }}</p>
+
+    <form [formGroup]="formAt(i)" class="form-line">
+      <div class="resp-group">
+        <label><input type="radio" formControlName="resultado" value="Cumple" /> Cumple</label>
+        <label><input type="radio" formControlName="resultado" value="No cumple" /> No cumple</label>
+        <label><input type="radio" formControlName="resultado" value="No aplica" /> No aplica</label>
+      </div>
+      <textarea formControlName="observacion" rows="2" placeholder="Observación"></textarea>
+      <div class="actions">
+        <button type="button" class="primary" (click)="guardarIndice(i)" [disabled]="itemLoading[i]">Guardar</button>
+        <span class="msg" [class.error]="messages[i]?.startsWith('Error')">{{ messages[i] }}</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #sinItems>
+  <p class="muted">No hay ítems financieros configurados.</p>
+</ng-template>

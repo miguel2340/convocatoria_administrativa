@@ -1,0 +1,9 @@
+<section class="home">
+  <div>
+    <p class="label">Sesión activa</p>
+    <h2>{{ user()?.nombre || user()?.usuario }}</h2>
+    <p>{{ user()?.cargo }}</p>
+    <p>{{ user()?.departamento1 }} {{ user()?.departamento2 }}</p>
+  </div>
+  <button type="button" (click)="logout()">Cerrar sesión</button>
+</section>
