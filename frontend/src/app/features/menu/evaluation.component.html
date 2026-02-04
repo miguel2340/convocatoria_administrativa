@@ -1,0 +1,112 @@
+<div class="panel">
+  <header>
+    <div>
+      <p class="eyebrow">Reporte en línea</p>
+      <h3>Consultar Evaluación</h3>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">Vista general</p>
+        <h4>Resumen por NIT</h4>
+      </div>
+      <button class="ghost" type="button" (click)="summaryForm.reset({ nit: '', estado: '' }); summary = []">Limpiar</button>
+    </div>
+
+    <form class="form-inline" [formGroup]="summaryForm" (ngSubmit)="loadSummary()">
+      <label>
+        NIT
+        <input type="text" formControlName="nit" placeholder="Opcional" />
+      </label>
+      <label>
+        Estado
+        <select formControlName="estado">
+          <option value="">Todos</option>
+          <option value="CALIFICADO">CALIFICADO</option>
+          <option value="PARCIALMENTE CALIFICADO">PARCIALMENTE CALIFICADO</option>
+          <option value="NO CALIFICADO">NO CALIFICADO</option>
+        </select>
+      </label>
+      <button class="primary" type="submit" [disabled]="loadingSummary">{{ loadingSummary ? 'Consultando...' : 'Buscar' }}</button>
+    </form>
+
+    <div class="table-wrapper" *ngIf="summary.length; else noSummary">
+      <table>
+        <thead>
+          <tr>
+            <th>NIT</th>
+            <th>Jurídico</th>
+            <th>Técnico</th>
+            <th>Financiero</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of summary">
+            <td>{{ row.nit }}</td>
+            <td>{{ row.juridico }}</td>
+            <td>{{ row.tecnico }}</td>
+            <td>{{ row.financiero }}</td>
+            <td>
+              <span class="pill" [class.ok]="row.estado === 'CALIFICADO'" [class.warn]="row.estado === 'PARCIALMENTE CALIFICADO'" [class.danger]="row.estado === 'NO CALIFICADO'">
+                {{ row.estado }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #noSummary>
+      <p class="muted">Sin resultados.</p>
+    </ng-template>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">Detalle</p>
+        <h4>Ítems por NIT</h4>
+      </div>
+    </div>
+
+    <form class="form-inline" [formGroup]="detailForm" (ngSubmit)="loadDetail()">
+      <label>
+        NIT
+        <input type="text" formControlName="nit" placeholder="Obligatorio" />
+      </label>
+      <button class="primary" type="submit" [disabled]="loadingDetail">{{ loadingDetail ? 'Consultando...' : 'Ver detalle' }}</button>
+    </form>
+
+    <div class="table-wrapper" *ngIf="detail.length; else noDetail">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Ítem</th>
+            <th>Documento</th>
+            <th>Descripción</th>
+            <th>Resultado</th>
+            <th>Observación</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of detail">
+            <td>{{ d.tipoCalificacion }}</td>
+            <td>{{ d.numero }}</td>
+            <td>{{ d.documentoRevisar }}</td>
+            <td>{{ d.descripcion }}</td>
+            <td>{{ d.resultado }}</td>
+            <td>{{ d.observacion }}</td>
+            <td>{{ d.fechaEvaluacion }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #noDetail>
+      <p class="muted">Consulta un NIT para ver su detalle.</p>
+    </ng-template>
+  </section>
+</div>

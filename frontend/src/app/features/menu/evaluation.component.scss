@@ -1,0 +1,123 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header h3 {
+  margin: 0;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.form-inline {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #4b5675;
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  background: #f9fbff;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #1f2a44;
+}
+
+button.primary {
+  background: linear-gradient(90deg, #61b8ff, #7084ff);
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: #9cb4d6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-height: 360px;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f2a44;
+}
+
+table th,
+table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 9px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+table th {
+  color: #2a4a8f;
+  font-weight: 700;
+}
+
+.pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pill.ok {
+  color: #4ade80;
+}
+
+.pill.warn {
+  color: #fbbf24;
+}
+
+.pill.danger {
+  color: #f87171;
+}
+
+.muted {
+  color: #4b5675;
+  margin: 8px 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2a4a8f;
+  margin: 0;
+}

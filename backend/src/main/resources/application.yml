@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: prestadores-api
+  datasource:
+    # Para desarrollo: confiar en el certificado del servidor SQL (evita el error PKIX). En producción usa un certificado confiable y pon trustServerCertificate=false.
+    url: jdbc:sqlserver://DESKTOP-QD6U0R7;databaseName=prestadores_FOMAG;encrypt=true;trustServerCertificate=true
+    username: ${DB_USERNAME:inicio}
+    password: ${DB_PASSWORD:234010}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        jdbc:
+          time_zone: America/Bogota
+  jackson:
+    time-zone: America/Bogota
+  sql:
+    init:
+      mode: never
+server:
+  port: 8080
+
+security:
+  jwt:
+    issuer: prestadores-api
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+    refresh-enabled: false
+    # Clave Base64 de 256 bits (ej. `openssl rand -base64 32`). Default válida solo para dev local.
+    secret: ${JWT_SECRET:u8y1b9hbbv1sbZjx3FZ3VAbbY/jvum33jjlHzvEihQ4=}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.fomag.prestadores: DEBUG

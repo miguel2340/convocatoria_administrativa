@@ -1,0 +1,17 @@
+<div class="report-card">
+  <h4>Reporte de actualizaciones</h4>
+  <p>Selecciona el rango y descarga en Excel.</p>
+
+  <form [formGroup]="form">
+    <label>
+      <span>Desde</span>
+      <input type="date" formControlName="start">
+    </label>
+    <label>
+      <span>Hasta</span>
+      <input type="date" formControlName="end">
+    </label>
+  </form>
+
+  <button class="download" type="button" (click)="download()">Descargar Excel</button>
+</div>

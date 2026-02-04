@@ -1,0 +1,17 @@
+<div class="report-card">
+  <h4>Reporte nuevo inscrito</h4>
+  <p>Descarga los eventos de tipo <strong>registro</strong>.</p>
+
+  <form [formGroup]="form">
+    <label>
+      <span>Desde</span>
+      <input type="date" formControlName="start">
+    </label>
+    <label>
+      <span>Hasta</span>
+      <input type="date" formControlName="end">
+    </label>
+  </form>
+
+  <button class="download" type="button" (click)="download()">Descargar CSV</button>
+</div>

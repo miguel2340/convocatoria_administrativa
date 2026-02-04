@@ -1,0 +1,38 @@
+<main class="login-page">
+  <section class="card">
+    <header class="head">
+      <div class="badge">FOMAG · administracion</div>
+      <h1>Iniciar sesión</h1>
+      <p>Accede con tu usuario corporativo para continuar.</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label class="field">
+        <span>Usuario</span>
+        <input
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          [class.invalid]="form.controls.username.invalid && form.controls.username.touched"
+        />
+      </label>
+
+      <label class="field">
+        <span>Contraseña</span>
+        <input
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+        />
+      </label>
+
+      <p class="error" *ngIf="error()">{{ error() }}</p>
+
+      <button type="submit" [disabled]="loading()">
+        <span *ngIf="!loading()">Ingresar</span>
+        <span *ngIf="loading()" class="dots">···</span>
+      </button>
+    </form>
+  </section>
+</main>

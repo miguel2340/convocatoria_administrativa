@@ -1,0 +1,51 @@
+﻿<div class="menu-shell">
+  <section class="profile">
+    <div class="badge">Sesión activa</div>
+    <h2>{{ user()?.nombre || user()?.usuario }}</h2>
+    <p class="role">{{ user()?.cargo || 'Usuario' }}</p>
+    <button class="ghost" (click)="logout()">Cerrar sesión</button>
+  </section>
+
+  <section class="workspace">
+    <aside class="actions">
+      <div class="actions-title">Accesos rápidos</div>
+      <div class="action-list">
+        @for (item of items(); track item.action) {
+          <button
+            class="action-btn"
+            [class.active]="selected() === item.action"
+            (click)="select(item)"
+          >
+            <span class="icon" [innerHTML]="item.icon"></span>
+            <span class="label">{{ item.label }}</span>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <div class="content">
+      <ng-container [ngSwitch]="selected()">
+        <app-report-updates *ngSwitchCase="'reporte_actualizacion'" />
+        <app-report-registrations *ngSwitchCase="'reporte_nuevo'" />
+        <app-evaluation *ngSwitchCase="'consulta_evaluacion'" />
+        <app-all-files *ngSwitchCase="'menu_archivos'" mode="browse" />
+        <app-all-files *ngSwitchCase="'ver_archivos'" mode="full" />
+        <div *ngSwitchCase="'archivos_subsanacion'" class="placeholder">
+          <div class="dot"></div>
+          <div>
+            <strong>Módulo en preparación</strong>
+            <p>Aún no se ha migrado esta vista.</p>
+          </div>
+        </div>
+        <app-change-nit *ngSwitchCase="'cambiar_clave'" />
+        <div *ngSwitchDefault class="placeholder">
+          <div class="dot"></div>
+          <div>
+            <strong>Selecciona un módulo</strong>
+            <p>El contenido aparecerá aquí.</p>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</div>

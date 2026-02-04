@@ -1,0 +1,26 @@
+﻿<div class="change-card">
+  <h3>Cambiar clave de NIT</h3>
+
+  <form *ngIf="step === 'search'" [formGroup]="searchForm" (ngSubmit)="checkNit()" class="form">
+    <label>NIT
+      <input formControlName="nit" type="text" placeholder="Solo números" />
+    </label>
+    <button class="primary" type="submit" [disabled]="loading">{{ loading ? 'Buscando...' : 'Buscar' }}</button>
+  </form>
+
+  <form *ngIf="step === 'change'" [formGroup]="changeForm" (ngSubmit)="save()" class="form">
+    <label>NIT
+      <input formControlName="nit" type="text" [disabled]="true" />
+    </label>
+    <label>Nueva clave
+      <input formControlName="password" type="password" />
+    </label>
+    <label>Repetir clave
+      <input formControlName="confirm" type="password" />
+    </label>
+    <div class="actions">
+      <button class="ghost" type="button" (click)="back()">Volver</button>
+      <button class="primary" type="submit" [disabled]="loading">{{ loading ? 'Guardando...' : 'Guardar' }}</button>
+    </div>
+  </form>
+</div>

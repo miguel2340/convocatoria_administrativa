@@ -1,0 +1,138 @@
+﻿<div class="board">
+  <div class="left">
+    <section class="card" *ngIf="mode === 'full'">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Pendientes</p>
+          <h4>NIT autorizados</h4>
+        </div>
+      </div>
+      <div class="chips" *ngIf="autorizados().length; else sinAutorizados">
+        <button type="button" class="chip" *ngFor="let nit of autorizados()" (click)="usarNit(nit, 'soportes')">
+          {{ nit }}
+        </button>
+      </div>
+      <ng-template #sinAutorizados><p class="muted">No hay NIT asignados.</p></ng-template>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Archivos convocatoria</p>
+          <h4>Soportes</h4>
+        </div>
+      </div>
+      <form [formGroup]="formSoportes" (ngSubmit)="buscar('soportes')" class="form">
+        <label>NIT
+          <input formControlName="nit" type="text" placeholder="Ej: 900123456" />
+        </label>
+        <button class="primary" type="submit" [disabled]="loadingSoportes()">
+          {{ loadingSoportes() ? 'Buscando...' : 'Buscar' }}
+        </button>
+      </form>
+      <div class="list" *ngIf="soportes().length; else noSoportes">
+        <div class="file-row" *ngFor="let f of soportes()">
+          <div>
+            <div class="name">📄 {{ f.name }}</div>
+            <div class="meta">{{ f.modified }} · {{ f.sizeBytes | number }} bytes</div>
+          </div>
+          <button class="ghost" type="button" (click)="descargar(f, 'soportes')">Descargar</button>
+        </div>
+      </div>
+      <ng-template #noSoportes><p class="muted">Sin resultados.</p></ng-template>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Archivos Subsanación</p>
+          <h4>Subsanación</h4>
+        </div>
+      </div>
+      <form [formGroup]="formSubsanacion" (ngSubmit)="buscar('subsanacion')" class="form">
+        <label>NIT
+          <input formControlName="nit" type="text" placeholder="Ej: 900123456" />
+        </label>
+        <button class="primary" type="submit" [disabled]="loadingSubsanacion()">
+          {{ loadingSubsanacion() ? 'Buscando...' : 'Buscar' }}
+        </button>
+      </form>
+      <div class="list" *ngIf="subsanacion().length; else noSub">
+        <div class="file-row" *ngFor="let f of subsanacion()">
+          <div>
+            <div class="name">📄 {{ f.name }}</div>
+            <div class="meta">{{ f.modified }} · {{ f.sizeBytes | number }} bytes</div>
+          </div>
+          <button class="ghost" type="button" (click)="descargar(f, 'subsanacion')">Descargar</button>
+        </div>
+      </div>
+      <ng-template #noSub><p class="muted">Sin resultados.</p></ng-template>
+    </section>
+
+    <section class="card" *ngIf="mode === 'browse'">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Archivos Subsanación</p>
+          <h4>Subsanación</h4>
+        </div>
+      </div>
+      <form [formGroup]="formSubsanacion" (ngSubmit)="buscar('subsanacion')" class="form">
+        <label>NIT
+          <input formControlName="nit" type="text" placeholder="Ej: 900123456" />
+        </label>
+        <button class="primary" type="submit" [disabled]="loadingSubsanacion()">
+          {{ loadingSubsanacion() ? 'Buscando...' : 'Buscar' }}
+        </button>
+      </form>
+      <div class="list" *ngIf="subsanacion().length; else noSub">
+        <div class="file-row" *ngFor="let f of subsanacion()">
+          <div>
+            <div class="name">📄 {{ f.name }}</div>
+            <div class="meta">{{ f.modified }} · {{ f.sizeBytes | number }} bytes</div>
+          </div>
+          <button class="ghost" type="button" (click)="descargar(f, 'subsanacion')">Descargar</button>
+        </div>
+      </div>
+      <ng-template #noSub><p class="muted">Sin resultados.</p></ng-template>
+    </section>
+  </div>
+
+  <div class="right" *ngIf="mode === 'full'">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Calificación</p>
+          <h4 *ngIf="selectedNit(); else noNit">NIT: {{ selectedNit() }}</h4>
+        </div>
+      </div>
+      <ng-template #noNit><p class="muted">Selecciona o busca un NIT.</p></ng-template>
+
+      <div class="actions-inline" *ngIf="selectedNit()">
+        <button
+          class="primary"
+          type="button"
+          *ngIf="allowedEvals.includes('juridico')"
+          (click)="seleccionarEvaluacion('juridico')">Jurídica</button>
+        <button
+          class="primary"
+          type="button"
+          *ngIf="allowedEvals.includes('tecnico')"
+          (click)="seleccionarEvaluacion('tecnico')">Técnica</button>
+        <button
+          class="primary"
+          type="button"
+          *ngIf="allowedEvals.includes('financiero')"
+          (click)="seleccionarEvaluacion('financiero')">Financiera</button>
+      </div>
+
+      <ng-container [ngSwitch]="selectedEval()">
+        <app-juridico-eval *ngSwitchCase="'juridico'" [nit]="selectedNit()" />
+        <app-tecnico-eval *ngSwitchCase="'tecnico'" [nit]="selectedNit()" />
+        <app-financiero-eval *ngSwitchCase="'financiero'" [nit]="selectedNit()" />
+        <p class="muted" *ngSwitchDefault>
+          {{ allowedEvals.length ? 'Elige un tipo de calificación.' : 'No tienes permisos para calificar.' }}
+        </p>
+      </ng-container>
+    </section>
+  </div>
+</div>
