@@ -17,20 +17,29 @@ public class FinancieroController {
     }
 
     @GetMapping("/items")
-    public ResponseEntity<?> items() {
-        return ResponseEntity.ok(service.findItems());
+    public ResponseEntity<?> items(Authentication auth) {
+        return ResponseEntity.ok(service.findItems(EvaluationAuthUtils.isAdmin(auth)));
     }
 
     @GetMapping("/calificacion")
-    public ResponseEntity<?> calificacion(@RequestParam("nit") String nit, @RequestParam("itemId") Integer itemId) {
-        Map<String, Object> data = service.findCalificacion(nit, itemId);
+    public ResponseEntity<?> calificacion(Authentication auth,
+                                          @RequestParam("nit") String nit,
+                                          @RequestParam("itemId") Integer itemId) {
+        Map<String, Object> data = service.findCalificacion(nit, itemId, EvaluationAuthUtils.isAdmin(auth));
         return ResponseEntity.ok(data);
     }
 
     @PostMapping("/calificacion")
     public ResponseEntity<?> guardar(@RequestBody CalificacionRequest req, Authentication auth) {
         String usuario = auth != null ? auth.getName() : "api";
-        service.saveCalificacion(req.nit(), req.itemId(), req.resultado(), req.observacion(), usuario);
+        service.saveCalificacion(
+                req.nit(),
+                req.itemId(),
+                req.resultado(),
+                req.observacion(),
+                usuario,
+                EvaluationAuthUtils.isAdmin(auth)
+        );
         return ResponseEntity.ok().build();
     }
 

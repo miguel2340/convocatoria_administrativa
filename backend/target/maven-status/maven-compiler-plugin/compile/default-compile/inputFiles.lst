@@ -1,10 +1,12 @@
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\token\RefreshTokenService.java
+C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\BaseAreaEvaluationService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\auth\AuthController.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\TecnicoService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\config\JwtService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\FinancieroService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\config\PlainOrBcryptPasswordEncoder.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\common\GlobalExceptionHandler.java
+C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationTableResolver.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationController.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\auth\dto\LoginRequest.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\user\CustomUserDetailsService.java
@@ -12,6 +14,7 @@ C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evalu
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\auth\dto\TokenRefreshResponse.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\nit\NitController.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\config\SecurityConfig.java
+C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationAuthUtils.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\token\RefreshTokenRepository.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\auth\AuthService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\reports\ReportService.java
@@ -24,6 +27,7 @@ C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\files
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationDetail.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\reports\ReportController.java
+C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\evaluation\EvaluationTableNames.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\nit\NitService.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\auth\dto\AuthResponse.java
 C:\administracion_convocatoria\backend\src\main\java\com\fomag\prestadores\token\RefreshToken.java
